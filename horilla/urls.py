@@ -164,6 +164,7 @@ urlpatterns = [
     path("health/", health_check),
     path("ready/", readiness_check),
     path("metrics/", metrics),
+    path("ragnar/", include("ragnar_governance.urls")),
 ]
 
 # if settings.DEBUG:

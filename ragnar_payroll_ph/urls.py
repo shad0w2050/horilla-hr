@@ -1,0 +1,61 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path(
+        "payroll-ph/statutory-configs/",
+        views.StatutoryConfigurationAPIView.as_view(),
+        name="ragnar-ph-statutory-configs",
+    ),
+    path(
+        "payroll-ph/profiles/",
+        views.PayrollProfileAPIView.as_view(),
+        name="ragnar-ph-profiles",
+    ),
+    path(
+        "payroll-ph/periods/",
+        views.PayrollPeriodAPIView.as_view(),
+        name="ragnar-ph-periods",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/",
+        views.PayrollPeriodAPIView.as_view(),
+        name="ragnar-ph-period-detail",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/compute/",
+        views.PayrollPeriodActionAPIView.as_view(action_type="compute"),
+        name="ragnar-ph-period-compute",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/finalize/",
+        views.PayrollPeriodActionAPIView.as_view(action_type="finalize"),
+        name="ragnar-ph-period-finalize",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/mark-paid/",
+        views.PayrollPeriodActionAPIView.as_view(action_type="mark_paid"),
+        name="ragnar-ph-period-mark-paid",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/register/",
+        views.PayrollPeriodExportAPIView.as_view(export_kind="register"),
+        name="ragnar-ph-period-register",
+    ),
+    path(
+        "payroll-ph/periods/<int:pk>/bank-export/",
+        views.PayrollPeriodExportAPIView.as_view(export_kind="bank"),
+        name="ragnar-ph-period-bank-export",
+    ),
+    path(
+        "payroll-ph/payslips/",
+        views.PayrollPayslipsAPIView.as_view(),
+        name="ragnar-ph-payslips",
+    ),
+    path(
+        "payroll-ph/adjustments/",
+        views.PayrollAdjustmentAPIView.as_view(),
+        name="ragnar-ph-adjustments",
+    ),
+]

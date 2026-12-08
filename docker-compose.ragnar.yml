@@ -1,0 +1,11 @@
+# Ragnar Security Workforce Management System Docker overlay
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.ragnar.yml up --build -d
+
+services:
+  web:
+    environment:
+      RAGNAR_ENFORCE_PRIVILEGED_MFA: ${RAGNAR_ENFORCE_PRIVILEGED_MFA:-1}
+  scheduler:
+    environment:
+      RAGNAR_ENFORCE_PRIVILEGED_MFA: ${RAGNAR_ENFORCE_PRIVILEGED_MFA:-1}

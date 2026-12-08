@@ -1,0 +1,66 @@
+{% extends "index.html" %}
+{% load i18n %}
+{% block content %}
+<div class="oh-wrapper">
+  <div class="oh-main__titlebar oh-main__titlebar--left">
+    <h1 class="oh-main__titlebar-title fw-bold">
+      {% trans "Ragnar Security Workspace" %} — {{ workspace|title }}
+    </h1>
+    <form method="get" class="d-flex gap-2 align-items-center">
+      <input type="text" name="q" value="{{ q }}" class="oh-input" placeholder="{% trans 'Search records...' %}" />
+      <input type="text" name="status" value="{{ status_filter }}" class="oh-input" placeholder="{% trans 'Filter status...' %}" />
+      <button type="submit" class="oh-btn oh-btn--secondary">{% trans "Filter" %}</button>
+    </form>
+  </div>
+
+  <div class="oh-card mt-3 p-4">
+    <h2 class="oh-card__title mb-3">{% trans "Key Operational Indicators" %}</h2>
+    <div class="oh-table-responsive">
+      <table class="oh-table">
+        <thead>
+          <tr>
+            <th>{% trans "Indicator" %}</th>
+            <th>{% trans "Value" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, val in metrics.items %}
+          <tr>
+            <td>{{ key }}</td>
+            <td>{{ val }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="oh-card mt-3 p-4">
+    <h2 class="oh-card__title mb-3">{{ records_title }}</h2>
+    <div class="oh-table-responsive">
+      <table class="oh-table">
+        <thead>
+          <tr>
+            {% for h in headers %}
+            <th>{{ h }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for cell in row %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="{{ headers|length|default:1 }}">{% trans "No records found." %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock content %}

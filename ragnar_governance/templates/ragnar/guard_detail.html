@@ -1,0 +1,40 @@
+{% extends "index.html" %}
+{% load i18n %}
+{% block content %}
+<div class="oh-wrapper">
+  <div class="oh-main__titlebar oh-main__titlebar--left">
+    <h1 class="oh-main__titlebar-title fw-bold">
+      {{ guard.personnel_number }} — {{ guard.employee.get_full_name }}
+    </h1>
+  </div>
+  <div class="oh-card mt-3 p-4">
+    <p><strong>{% trans "Branch:" %}</strong> {{ guard.branch.name }} | <strong>{% trans "Rank:" %}</strong> {{ guard.rank.name }} | <strong>{% trans "Status:" %}</strong> {{ guard.get_employment_status_display }}</p>
+  </div>
+  <div class="oh-card mt-3 p-4">
+    <h2 class="oh-card__title mb-3">{% trans "Personnel History" %}</h2>
+    <table class="oh-table">
+      <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Event" %}</th><th>{% trans "Reason" %}</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr><td>{{ h.effective_date }}</td><td>{{ h.get_event_type_display }}</td><td>{{ h.reason }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">{% trans "No history entries." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="oh-card mt-3 p-4">
+    <h2 class="oh-card__title mb-3">{% trans "Deployment History" %}</h2>
+    <table class="oh-table">
+      <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Site" %}</th><th>{% trans "Post" %}</th><th>{% trans "Action" %}</th></tr></thead>
+      <tbody>
+        {% for d in deployments %}
+        <tr><td>{{ d.effective_date }}</td><td>{{ d.client_site.name }}</td><td>{{ d.security_post.post_code }}</td><td>{{ d.get_action_display }}</td></tr>
+        {% empty %}
+        <tr><td colspan="4">{% trans "No deployment entries." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

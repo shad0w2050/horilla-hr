@@ -18,3 +18,39 @@ Examples:
     INSTALLED_APPS += ["client_portal"]
     MIDDLEWARE += ["client_portal.middleware.ClientTrackingMiddleware"]
 """
+
+
+import os
+from .base import INSTALLED_APPS, MIDDLEWARE
+
+RAGNAR_APPS = [
+    "ragnar_org",
+    "ragnar_guards",
+    "ragnar_compliance",
+    "ragnar_deployments",
+    "ragnar_payroll_ph",
+    "ragnar_governance",
+]
+
+for _app in RAGNAR_APPS:
+    if _app not in INSTALLED_APPS:
+        INSTALLED_APPS.append(_app)
+
+RAGNAR_ENFORCE_PRIVILEGED_MFA = (
+    os.environ.get("RAGNAR_ENFORCE_PRIVILEGED_MFA", "0").strip().lower()
+    in {"1", "true", "yes"}
+)
+
+if "ragnar_governance.middleware.PrivilegedMFAMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.append("ragnar_governance.middleware.PrivilegedMFAMiddleware")
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ.get("PG_DB_NAME", "ragnar_horilla"),
+        "USER": os.environ.get("PG_DB_USER", "ragnar_user"),
+        "PASSWORD": os.environ.get("PG_DB_PASSWORD", ""),
+        "HOST": os.environ.get("PG_DB_HOST", "127.0.0.1"),
+        "PORT": os.environ.get("PG_DB_PORT", "5432"),
+    }
+}

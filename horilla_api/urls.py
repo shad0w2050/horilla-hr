@@ -52,4 +52,11 @@ urlpatterns = [
     path("pms/", include("horilla_api.api_urls.pms.urls")),
     # Screen-shaped aggregates for the mobile client; see api_views/mobile.
     path("mobile/", include("horilla_api.api_urls.mobile.urls")),
+    path("", include("ragnar_org.urls")),
+    path("", include("ragnar_guards.urls")),
+    path("", include("ragnar_compliance.urls")),
+    path("", include("ragnar_deployments.urls")),
+    path("", include("ragnar_payroll_ph.urls")),
+    path("", include("ragnar_governance.urls")),
+
 ]
