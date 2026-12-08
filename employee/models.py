@@ -65,6 +65,27 @@ phone_validator = RegexValidator(
 )
 
 
+PH_REGION_CHOICES = [
+    ("NCR", "National Capital Region (NCR)"),
+    ("CAR", "Cordillera Administrative Region (CAR)"),
+    ("Region I", "Region I (Ilocos Region)"),
+    ("Region II", "Region II (Cagayan Valley)"),
+    ("Region III", "Region III (Central Luzon)"),
+    ("Region IV-A", "Region IV-A (CALABARZON)"),
+    ("MIMAROPA", "MIMAROPA Region"),
+    ("Region V", "Region V (Bicol Region)"),
+    ("Region VI", "Region VI (Western Visayas)"),
+    ("Region VII", "Region VII (Central Visayas)"),
+    ("Region VIII", "Region VIII (Eastern Visayas)"),
+    ("Region IX", "Region IX (Zamboanga Peninsula)"),
+    ("Region X", "Region X (Northern Mindanao)"),
+    ("Region XI", "Region XI (Davao Region)"),
+    ("Region XII", "Region XII (SOCCSKSARGEN)"),
+    ("Region XIII", "Region XIII (Caraga)"),
+    ("BARMM", "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)"),
+]
+
+
 class Employee(models.Model):
     """
     Employee model
@@ -102,11 +123,14 @@ class Employee(models.Model):
     )
     email = models.EmailField(max_length=254, unique=True, null=True, blank=True)
     phone = models.CharField(max_length=25, blank=True, validators=[phone_validator])
-    address = models.TextField(max_length=200, blank=True, null=True)
-    country = models.CharField(max_length=100, blank=True, null=True)
-    state = models.CharField(max_length=100, null=True, blank=True)
-    city = models.CharField(max_length=30, null=True, blank=True)
-    zip = models.CharField(max_length=20, null=True, blank=True, verbose_name=_("Zip"))
+    address = models.TextField(max_length=200, blank=True, null=True, verbose_name=_("Street / Building / Lot & Block"))
+    barangay = models.CharField(max_length=100, blank=True, null=True, verbose_name=_("Barangay"))
+    city = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("Municipality / City"))
+    province = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("Province"))
+    region = models.CharField(max_length=50, choices=PH_REGION_CHOICES, null=True, blank=True, verbose_name=_("Region"))
+    country = models.CharField(max_length=100, default="Philippines", blank=True, null=True, verbose_name=_("Country"))
+    state = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("State (Unused in PH)"))
+    zip = models.CharField(max_length=20, null=True, blank=True, verbose_name=_("ZIP / Postal Code"))
     dob = models.DateField(null=True, blank=True, verbose_name=_("Date of Birth"))
     gender = models.CharField(
         max_length=10, null=True, blank=True, choices=choice_gender
@@ -1141,22 +1165,26 @@ class EmployeeBankDetails(HorillaModel):
         related_name="employee_bank_details",
         verbose_name=_("Employee"),
     )
-    bank_name = models.CharField(max_length=50, null=True, verbose_name=_("Bank Name"))
+    bank_name = models.CharField(max_length=50, null=True, blank=True, verbose_name=_("Bank / E-Wallet Name"))
     account_number = models.CharField(
         max_length=50,
         null=True,
         blank=False,
+        verbose_name=_("Account / Wallet Number"),
     )
-    branch = models.CharField(max_length=50, null=True)
-    address = models.TextField(max_length=255, null=True)
-    country = models.CharField(max_length=50, null=True, blank=True)
-    state = models.CharField(max_length=50, null=True, blank=True)
-    city = models.CharField(max_length=50, null=True, blank=True)
+    branch = models.CharField(max_length=50, null=True, blank=True, verbose_name=_("Bank Branch"))
+    address = models.TextField(max_length=255, null=True, blank=True, verbose_name=_("Branch Street / Building"))
+    barangay = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("Barangay"))
+    city = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("Municipality / City"))
+    province = models.CharField(max_length=100, null=True, blank=True, verbose_name=_("Province"))
+    region = models.CharField(max_length=50, choices=PH_REGION_CHOICES, null=True, blank=True, verbose_name=_("Region"))
+    country = models.CharField(max_length=50, default="Philippines", null=True, blank=True, verbose_name=_("Country"))
+    state = models.CharField(max_length=50, null=True, blank=True, verbose_name=_("State (Unused in PH)"))
     any_other_code1 = models.CharField(
-        max_length=50, verbose_name="Bank Code #1", null=True
+        max_length=50, verbose_name=_("PESONet / InstaPay Code"), null=True, blank=True
     )
     any_other_code2 = models.CharField(
-        max_length=50, null=True, blank=True, verbose_name="Bank Code #2"
+        max_length=50, null=True, blank=True, verbose_name=_("Account Holder Name")
     )
     additional_info = models.JSONField(null=True, blank=True)
     objects = HorillaCompanyManager(

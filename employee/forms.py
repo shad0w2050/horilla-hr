@@ -566,15 +566,23 @@ class EmployeeBankDetailsForm(ModelForm):
         fields = (
             "bank_name",
             "account_number",
+            "any_other_code2",
             "branch",
             "any_other_code1",
             "address",
-            "country",
-            "state",
+            "barangay",
             "city",
-            "any_other_code2",
+            "province",
+            "region",
+            "country",
         )
         exclude = ["employee_id", "is_active", "additional_info"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name, field in self.fields.items():
+            if name not in {"bank_name", "account_number"}:
+                field.required = False
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -732,10 +732,14 @@ class CompanyForm(ModelForm):
     cols = {
         "company": 12,
         "address": 12,
-        "country": 12,
-        "state": 12,
-        "city": 12,
-        "zip": 12,
+        "barangay": 6,
+        "city": 6,
+        "province": 6,
+        "region": 6,
+        "country": 6,
+        "zip": 6,
+        "hq": 12,
+        "icon": 12,
     }
 
     class Meta:
@@ -744,12 +748,26 @@ class CompanyForm(ModelForm):
         """
 
         model = Company
-        fields = "__all__"
-        exclude = ["date_format", "time_format", "is_active"]
+        fields = [
+            "company",
+            "address",
+            "barangay",
+            "city",
+            "province",
+            "region",
+            "country",
+            "zip",
+            "hq",
+            "icon",
+        ]
+        exclude = ["state", "date_format", "time_format", "is_active"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["icon"].required = False
+        # Only mark core fields required so optional PH address fields don't show '*'
+        required_fields = {"company", "city", "region", "country"}
+        for name, field in self.fields.items():
+            field.required = name in required_fields
 
     def validate_image(self, file):
         max_size = 5 * 1024 * 1024
