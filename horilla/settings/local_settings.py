@@ -44,13 +44,14 @@ RAGNAR_ENFORCE_PRIVILEGED_MFA = (
 if "ragnar_governance.middleware.PrivilegedMFAMiddleware" not in MIDDLEWARE:
     MIDDLEWARE.append("ragnar_governance.middleware.PrivilegedMFAMiddleware")
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("PG_DB_NAME", "ragnar_horilla"),
-        "USER": os.environ.get("PG_DB_USER", "ragnar_user"),
-        "PASSWORD": os.environ.get("PG_DB_PASSWORD", ""),
-        "HOST": os.environ.get("PG_DB_HOST", "127.0.0.1"),
-        "PORT": os.environ.get("PG_DB_PORT", "5432"),
+if not os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ.get("PG_DB_NAME", "ragnar_horilla"),
+            "USER": os.environ.get("PG_DB_USER", "ragnar_user"),
+            "PASSWORD": os.environ.get("PG_DB_PASSWORD", ""),
+            "HOST": os.environ.get("PG_DB_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("PG_DB_PORT", "5432"),
+        }
     }
-}
